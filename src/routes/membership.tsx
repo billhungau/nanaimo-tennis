@@ -25,8 +25,6 @@ export const Route = createFileRoute("/membership")({
 });
 
 const earlyBirdFaq = [
-  { question: "What is the volunteer commitment for members?", answer: "NAITS asks each member to volunteer 12 hours per year. Members who cannot complete all 12 hours can contribute $20 for each remaining hour. Junior members are exempt. See the volunteer commitment section above." },
-  { question: "Do volunteer work and donations from 2026 count?", answer: "Yes. Time spent preparing the club for reopening in 2026 counts toward 2027 volunteer hours. Donations made to the club in 2026 can also count toward the commitment." },
   { question: "How much does membership cost, and is it charged monthly?", answer: "Each advertised Early Bird fee is the total for January 1–March 31, 2027 (three months), not a monthly payment. Tax is included." },
   { question: "When does the Early Bird offer end?", answer: "Assuming operations begin January 1, 2027, the offer ends no later than December 31, 2026. NAITS may withdraw it earlier without advance notice." },
   { question: "Can I pay for six months instead of three?", answer: "Yes. Pay twice the listed three-month fee to cover January–March AND October–December 2027. These are non-consecutive periods: April–September is not included. Indicate the six-month selection on your application." },
@@ -80,23 +78,11 @@ function MembershipPage() {
         </div>
       </div>
     </section>
-    <section id="volunteer" className="scroll-mt-24 border-t border-border bg-background py-8 sm:py-14">
+    <section id="volunteer" className="scroll-mt-24 border-t border-border bg-background py-6 sm:py-9">
       <div className="page-wrap">
-        <p className="eyebrow">NAITS Board update · December 13, 2026</p>
-        <h2 className="mt-2 font-serif text-2xl sm:text-4xl">Member volunteer commitment</h2>
-        <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">NAITS is preparing to operate the facility as a member-operated club. Members are asked to contribute their time to help with club activities and operations.</p>
-        <div className="mt-5 grid gap-3 sm:grid-cols-3">
-          {[
-            {title:"Annual commitment",value:"12 hours",detail:"Volunteer time per member per year."},
-            {title:"Alternative contribution",value:"$20/hour",detail:"For each remaining hour of the annual commitment that a member cannot complete."},
-            {title:"Junior members",value:"Exempt",detail:"Junior members are exempt from the volunteer commitment."},
-          ].map((item) => <article key={item.title} className="civic-card p-4 sm:p-6"><p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{item.title}</p><p className="mt-2 font-serif text-2xl font-bold sm:text-3xl">{item.value}</p><p className="mt-2 text-sm leading-6 text-muted-foreground">{item.detail}</p></article>)}
-        </div>
-        <div className="mt-5 border-l-4 border-ring bg-secondary p-4 sm:p-5">
-          <h3 className="font-serif text-xl">Credit for contributions made in 2026</h3>
-          <p className="mt-2 text-sm leading-7">Time spent helping prepare the club for reopening in 2026 counts toward 2027 volunteer hours. Donations made to the club in 2026 can also count toward the commitment.</p>
-        </div>
-        <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">The NAITS Board plans to circulate a survey so members can indicate their preferred volunteer activities. This summary reflects the Board's December 13 announcement.</p>
+        <h2 className="font-serif text-2xl sm:text-3xl">Member volunteer commitment</h2>
+        <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">Members are asked to volunteer <strong className="text-foreground">12 hours per year</strong> or contribute <strong className="text-foreground">$20 per remaining hour</strong>. Junior members are exempt.</p>
+        <p className="mt-2 max-w-3xl text-sm leading-7 text-muted-foreground">Volunteer work preparing the club for reopening in 2026 counts toward 2027 hours. Donations made to the club in 2026 can also count toward the commitment.</p>
       </div>
     </section>
 
@@ -147,7 +133,7 @@ function MembershipPage() {
       <div className="page-wrap max-w-5xl">
         <p className="eyebrow">Questions from prospective members</p>
         <h2 className="mt-2 font-serif text-3xl sm:text-4xl">Membership FAQs</h2>
-        <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">These answers draw on the November membership and booking updates and the December 13 NAITS Board announcement on volunteering. Approved policy does not mean operations have begun; remaining details may change as the City agreement and NAITS procedures are finalized.</p>
+        <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">These answers draw on the November membership and booking updates. Approved policy does not mean operations have begun; remaining details may change as the City agreement and NAITS procedures are finalized.</p>
         <h3 className="mt-8 font-serif text-2xl">Early Bird offer and applications</h3>
         <div className="mt-3 divide-y divide-border border-y border-border bg-card">
           {earlyBirdFaq.map((item) => <details key={item.question} className="group px-4 py-4 sm:px-6"><summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold leading-6 [&::-webkit-details-marker]:hidden">{item.question}<span aria-hidden="true" className="text-xl leading-6 text-ring group-open:rotate-45">+</span></summary><p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">{item.answer}</p></details>)}
