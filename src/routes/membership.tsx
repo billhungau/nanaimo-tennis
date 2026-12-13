@@ -50,32 +50,36 @@ function MembershipPage() {
     <section className="relative overflow-hidden bg-primary text-primary-foreground">
       <img src="/20260927_132803.jpg" alt="Westwood indoor tennis courts" className="absolute inset-0 size-full object-cover" />
       <div className="absolute inset-0 bg-primary/85" />
-      <div className="page-wrap relative py-8 sm:py-24">
+      <div className="page-wrap relative py-6 sm:py-14">
         <p className="text-[10px] font-bold uppercase tracking-[.10em] text-primary-foreground/75 sm:text-xs sm:tracking-[.14em]">Nanaimo Area Indoor Tennis Society · NAITS</p>
         <h1 className="mt-2 max-w-4xl font-serif text-3xl leading-tight sm:mt-4 sm:text-6xl">Early Bird Membership</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-primary-foreground/85 sm:mt-5 sm:text-lg sm:leading-8">Be a founding member and help build the future of accessible, year-round indoor tennis in Nanaimo.</p>
-        <div className="mt-4 inline-flex border border-primary-foreground/30 bg-primary-foreground/10 px-3 py-2 text-xs font-semibold sm:mt-6 sm:px-4 sm:text-sm">Membership period: January 1 – March 31, 2027</div>
-        <div className="mt-4 flex flex-wrap gap-2 sm:mt-6"><Button asChild size="sm" className="bg-background text-foreground hover:bg-background/90"><a href="#application">Get application forms<ArrowRight /></a></Button><Button asChild size="sm" variant="outline" className="border-primary-foreground/50 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"><a href="#rates">See rates</a></Button><Button asChild size="sm" variant="outline" className="border-primary-foreground/50 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"><a href="#faq">Member FAQs</a></Button><Button asChild size="sm" variant="outline" className="border-primary-foreground/50 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"><a href="#volunteer">Volunteer commitment</a></Button></div>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-primary-foreground/85 sm:mt-5 sm:text-lg sm:leading-8">Help build year-round indoor tennis in Nanaimo.</p>
+        <div className="mt-4 inline-flex border border-primary-foreground/30 bg-primary-foreground/10 px-3 py-2 text-xs font-semibold sm:mt-6 sm:px-4 sm:text-sm">January 1 – March 31, 2027</div>
+        <div className="mt-4 flex flex-wrap gap-2 sm:mt-6"><Button asChild size="sm" className="bg-background text-foreground hover:bg-background/90"><a href="#application">Application forms<ArrowRight /></a></Button><Button asChild size="sm" variant="outline" className="border-primary-foreground/50 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"><a href="#rates">See rates</a></Button><Button asChild size="sm" variant="outline" className="border-primary-foreground/50 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"><a href="#faq">Member FAQs</a></Button><Button asChild size="sm" variant="outline" className="border-primary-foreground/50 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"><a href="#volunteer">Volunteer commitment</a></Button></div>
       </div>
     </section>
-    <section id="rates" className="bg-background py-8 sm:py-16">
-      <div className="page-wrap">
-        <div className="max-w-3xl">
-          <p className="eyebrow">Founding membership</p>
-          <h2 className="mt-2 font-serif text-2xl leading-tight sm:text-4xl">Support the next chapter at Westwood Lake.</h2>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground sm:mt-4 sm:text-base sm:leading-7">NAITS has been selected by the City of Nanaimo to take over operations of the four-court air dome at Westwood Lake. A final operating agreement is still being negotiated. Early Bird membership is offered for the initial three-month period to help NAITS prepare for operations.</p>
+    <section id="rates" className="scroll-mt-24 bg-background py-6 sm:py-12">
+      <div className="page-wrap max-w-5xl">
+        <h2 className="font-serif text-2xl leading-tight sm:text-4xl">Early Bird membership rates</h2>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">NAITS is preparing to take over the four-court Westwood Lake air dome while the operating agreement with the City is being negotiated.</p>
+        <p className="mt-4 text-sm font-semibold leading-6">All prices are total membership fees, not monthly payments. Tax included.</p>
+        <div className="mt-3 overflow-hidden rounded-md border border-border bg-card">
+          <table className="w-full table-fixed text-left">
+            <colgroup><col className="w-[52%]"/><col className="w-[24%]"/><col className="w-[24%]"/></colgroup>
+            <thead className="border-b border-border bg-secondary text-xs font-semibold">
+              <tr><th scope="col" className="px-3 py-2.5 sm:px-5">Membership</th><th scope="col" className="px-2 py-2.5 text-right sm:px-5">3 months<span className="block font-normal text-muted-foreground">Jan–Mar</span></th><th scope="col" className="px-2 py-2.5 text-right sm:px-5">6 months<span className="block font-normal text-muted-foreground">Optional</span></th></tr>
+            </thead>
+            <tbody className="divide-y divide-border">
+              {rates.map((rate) => <tr key={rate.name}>
+                <th scope="row" className="px-3 py-2.5 align-middle sm:px-5 sm:py-3"><span className="block text-sm font-semibold sm:text-base">{rate.name}</span><span className="mt-0.5 block text-xs font-normal leading-4 text-muted-foreground">{rate.detail}</span></th>
+                <td className="px-2 py-2.5 text-right align-middle font-semibold tabular-nums sm:px-5 sm:text-lg">{rate.amount}</td>
+                <td className="px-2 py-2.5 text-right align-middle text-sm tabular-nums sm:px-5 sm:text-base">{rate.extended}</td>
+              </tr>)}
+            </tbody>
+          </table>
         </div>
-        <div className="mt-5 rounded-md border border-ring/30 bg-secondary p-3 text-sm font-semibold leading-6 sm:mt-7">All prices below are the total for the full 3-month membership period (January 1–March 31, 2027), NOT a monthly fee. Tax is included.</div>
-        <div className="mt-3 grid gap-2 sm:mt-5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3">
-          {rates.map((rate) => <article key={rate.name} className="civic-card flex flex-row items-center justify-between gap-3 p-3 sm:flex-col sm:items-stretch sm:p-6">
-            <div><h3 className="font-serif text-lg sm:text-2xl">{rate.name}</h3><p className="mt-1 max-w-[12rem] text-xs leading-4 text-muted-foreground sm:mt-2 sm:max-w-none sm:text-sm sm:leading-6">{rate.detail}</p></div>
-            <div className="shrink-0 text-right sm:mt-7 sm:text-left"><p className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground sm:text-xs">3-month total</p><p className="font-serif text-2xl font-bold sm:text-4xl">{rate.amount}</p><p className="mt-0.5 text-[11px] font-medium text-foreground/75 sm:mt-1 sm:text-xs">Jan–Mar 2027 · tax included</p><p className="mt-2 border-t border-border pt-2 text-[11px] text-muted-foreground sm:mt-4 sm:text-sm"><span className="font-semibold">Optional 6-month total:</span> {rate.extended}</p></div>
-          </article>)}
-        </div>
-        <p className="mt-4 text-sm leading-6 text-muted-foreground">Early Bird prices include tax. Assuming operations begin January 1, the offer closes no later than December 31, 2026; NAITS may withdraw it earlier without advance notice. Regular membership fees after the offer period will not include tax.</p>
-        <div className="mt-6 border-l-4 border-ring bg-secondary p-5 text-sm leading-7">
-          <strong>Optional six-month prepayment:</strong> Pay twice the three-month price for January–March <strong>and</strong> October–December 2027. These are two separate three-month periods; April–September are not included. Indicate on the application that you are paying for six months. NAITS is not offering April–September or post-2027 membership options while City negotiations continue.
-        </div>
+        <p className="mt-3 text-sm leading-6 text-muted-foreground"><strong className="text-foreground">Optional 6 months:</strong> covers January–March and October–December 2027, not April–September. Select six months on your application. No April–September or post-2027 membership options are currently offered while City negotiations continue.</p>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">Assuming a January 1 opening, Early Bird pricing ends by December 31, 2026, and may be withdrawn earlier without notice. Regular membership fees will exclude tax.</p>
       </div>
     </section>
     <section id="volunteer" className="scroll-mt-24 border-t border-border bg-background py-6 sm:py-9">
@@ -106,7 +110,7 @@ function MembershipPage() {
     </section>
     <section className="border-y border-border bg-secondary py-8 sm:py-16">
       <div className="page-wrap grid gap-8 lg:grid-cols-2">
-        <div><p className="eyebrow">Current status</p><h2 className="mt-2 font-serif text-3xl">Key booking policies approved; opening still pending.</h2><p className="mt-4 leading-7 text-muted-foreground">The NAITS Board has approved member and public rental rates, advance-booking windows, and a framework for regular block bookings and coaching. The City operating agreement, public court-time allocation, booking-system rollout and opening date have not yet been finalized. The approved policies do not mean courts are currently open for booking.</p></div>
+        <div><p className="eyebrow">Current status</p><h2 className="mt-2 font-serif text-3xl">Key booking policies approved; opening still pending.</h2><p className="mt-4 leading-7 text-muted-foreground">The NAITS Board has approved advance-booking windows and a framework for regular block bookings and coaching. Court booking fees remain under negotiation with the City and are not final. The City operating agreement, public court-time allocation, booking-system rollout and opening date have not yet been finalized. The approved policies do not mean courts are currently open for booking.</p></div>
         <div className="civic-card p-6 sm:p-8"><ShieldCheck className="size-8 text-ring" /><h2 className="mt-4 font-serif text-2xl">Full refund if an agreement cannot be reached</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">NAITS promises to return Early Bird membership fees in full if it cannot conclude a satisfactory operating contract with the City of Nanaimo, in any case no later than December 31, 2026. This guarantee addresses failure to reach the operating agreement; other cancellation terms have not been specified.</p></div>
       </div>
     </section>
@@ -139,7 +143,7 @@ function MembershipPage() {
           {earlyBirdFaq.map((item) => <details key={item.question} className="group px-4 py-4 sm:px-6"><summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold leading-6 [&::-webkit-details-marker]:hidden">{item.question}<span aria-hidden="true" className="text-xl leading-6 text-ring group-open:rotate-45">+</span></summary><p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">{item.answer}</p></details>)}
         </div>
         <h3 className="mt-9 font-serif text-2xl">Court bookings, coaching and benefits</h3>
-        <p className="mt-2 max-w-3xl text-sm leading-7 text-muted-foreground">The booking rates and windows below reflect decisions approved by the NAITS Board. Other membership benefits, the coaching rollout and facility readiness remain subject to further decisions and the City operating agreement.</p>
+        <p className="mt-2 max-w-3xl text-sm leading-7 text-muted-foreground">The booking windows reflect Board-approved policies. Court booking fees remain under negotiation with the City and are not final. Other membership benefits, the coaching rollout and facility readiness remain subject to further decisions and the City operating agreement.</p>
         <div className="mt-3 divide-y divide-border border-y border-border bg-card">
           {preliminaryFaq.map((item) => <details key={item.question} className="group px-4 py-4 sm:px-6"><summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold leading-6 [&::-webkit-details-marker]:hidden">{item.question}<span aria-hidden="true" className="text-xl leading-6 text-ring group-open:rotate-45">+</span></summary><p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">{item.answer}</p></details>)}
         </div>
