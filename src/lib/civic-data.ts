@@ -236,8 +236,7 @@ export const sources = [
 ];
 
 export const unknowns = [
-  "Final terms of the City–NAITS operating agreement",
-  "Timing of Council consideration of the draft agreement",
+  "Detailed terms of the approved City–NAITS operating agreement (full contract not published here)",
   "Exact reopening date for the indoor courts",
   "Public-booking allocation, fees and booking process",
   "How LEAP and broader community-access provisions will be implemented in practice",
@@ -260,6 +259,7 @@ export const timeline = [
   { date: "Nov 5", year: "2026", title: "NAITS reports City staff inspection and announces town hall", text: "In a November 5 FITIN community update, Mark Chase reported that City staff had assumed control of the bubble for operational purposes, visited the site earlier in the week and found the essential operating equipment present. He also announced a NAITS town hall for Sunday, November 8, 4:30–6:30 p.m., in the Monarch Room at Oliver Woods Community Centre. This report does not establish that legal property ownership has transferred; December 18 remains the announced possession date.", status: "Community update" },
   { date: "Nov 8", year: "2026", title: "NAITS community town hall held", text: "NAITS held a community town hall at Oliver Woods Community Centre, providing updates on booking policy, finances, staffing and negotiations, and inviting questions and suggestions. The event was subsequently summarized in Mark Chase's November 11 FITIN community recap.", status: "Community update" },
   { date: "Nov 11", year: "2026", title: "Board-approved booking rates and coaching model reported", text: "Mark Chase reports that the NAITS Board approved a $18/hour member court rental rate and a $38/hour public rate, member booking seven days plus one hour ahead and public booking up to 72 hours ahead, along with block-booking rules and a contractor-based coaching model. The agreement with the City, final booking implementation and reopening date remain outstanding.", status: "Board update" },
-  { date: "Dec 18", year: "2026", title: "City scheduled to take ownership", text: "The City is scheduled to take ownership of the property. Public access can resume only after an operating agreement is approved and the facility is ready.", status: "Expected", source: sources[17] },
-  { date: "Next", year: "", title: "City–NAITS operating agreement and reopening", text: "City staff and NAITS are developing the operating agreement. January 1, 2027 is an anticipated operational transition date, not a confirmed reopening date. Detailed public-booking arrangements remain unconfirmed.", status: "Future", source: sources[17] },
+  { date: "Dec 15", year: "2026", title: "NAITS reports City approval of operating contract", text: "In a FITIN community update, Mark Chase reported receiving confirmation from the City’s real estate director that the NAITS operating contract had been approved. Preparations for reopening are underway.", status: "NAITS update" },
+  { date: "Dec 18", year: "2026", title: "City scheduled to take ownership", text: "The City is scheduled to take ownership of the property. Public access can resume once the facility is ready for operation.", status: "Expected", source: sources[17] },
+  { date: "Next", year: "", title: "Reopening preparations", text: "Following the operating contract approval reported by NAITS, preparations for reopening are underway. January 1, 2027 is an anticipated operational transition date, not a confirmed reopening date. Detailed public-booking arrangements remain unconfirmed.", status: "Future", source: sources[17] },
 ];
