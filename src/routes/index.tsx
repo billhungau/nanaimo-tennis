@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
 import { ArrowRight, ArrowUpRight, CheckCircle2, Clock3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/indoor-tennis-community.jpg";
@@ -17,6 +18,105 @@ export const Route = createFileRoute("/")({
 });
 
 
+// Temporary celebration: expires at the start of December 22, Nanaimo time (PST).
+const CELEBRATION_END = Date.parse("2026-12-22T00:00:00-08:00");
+let celebrationPlayed = false;
+
+function CelebrationFireworks() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!canvas || motion.matches || Date.now() >= CELEBRATION_END || celebrationPlayed) return;
+    try {
+      if (sessionStorage.getItem("naits-celebration-2026")) return;
+    } catch { /* Storage may be unavailable; in-memory guard still applies. */ }
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    let width = 0, height = 0, raf = 0, started = 0, last = 0, burst = 0;
+    let stopped = false;
+    const colors = ["#F4D88C", "#E2B65B", "#FFF5DC"];
+    type Particle = { x: number; y: number; vx: number; vy: number; age: number; life: number; color: string; size: number };
+    let particles: Particle[] = [];
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const stop = () => {
+      stopped = true;
+      cancelAnimationFrame(raf);
+      ctx.clearRect(0, 0, width, height);
+      particles = [];
+    };
+    const onMotion = () => { if (motion.matches) stop(); };
+    const onVisibility = () => { if (document.hidden) stop(); };
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas);
+    motion.addEventListener("change", onMotion);
+    document.addEventListener("visibilitychange", onVisibility);
+
+    const draw = (now: number) => {
+      if (stopped || motion.matches || document.hidden || Date.now() >= CELEBRATION_END) { stop(); return; }
+      if (!started) {
+        started = now;
+        last = now;
+        celebrationPlayed = true;
+        try { sessionStorage.setItem("naits-celebration-2026", "1"); } catch { /* Optional persistence. */ }
+      }
+      const elapsed = now - started;
+      if (elapsed >= 4800) { stop(); return; }
+      const dt = Math.min((now - last) / 16.67, 2);
+      last = now;
+      ctx.clearRect(0, 0, width, height);
+      const schedule = [100, 700, 1350, 2050, 2700];
+      if (burst < schedule.length && elapsed >= schedule[burst]) {
+        const mobile = width < 640;
+        const x = width * (mobile ? [0.85, 0.18, 0.78, 0.12, 0.88][burst] : [0.82, 0.15, 0.91, 0.27, 0.76][burst]);
+        const y = height * [0.23, 0.18, 0.58, 0.75, 0.37][burst];
+        const count = mobile ? 24 : 44;
+        for (let i = 0; i < count; i++) {
+          const angle = i * Math.PI * 2 / count + (Math.random() - 0.5) * 0.16;
+          const speed = (0.65 + Math.random() * 1.65) * (mobile ? 0.75 : 1);
+          particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, age: 0, life: 950 + Math.random() * 750, color: colors[i % colors.length], size: 0.8 + Math.random() * 0.9 });
+        }
+        burst++;
+      }
+      for (const p of particles) {
+        p.age += dt * 16.67;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vx *= Math.pow(0.99, dt);
+        p.vy += 0.014 * dt;
+        const alpha = Math.max(0, 1 - p.age / p.life) * Math.min(1, p.age / 150) * 0.75;
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      particles = particles.filter(p => p.age < p.life);
+      raf = requestAnimationFrame(draw);
+    };
+    raf = requestAnimationFrame(draw);
+    return () => {
+      stop();
+      observer.disconnect();
+      motion.removeEventListener("change", onMotion);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, []);
+
+  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 size-full motion-reduce:hidden" />;
+}
+
 function Index() {
   const rates = [["Junior","$120"],["Individual adult","$270"],["Couple","$335"],["Family","$400"],["Out of town","$180"]];
   return <>
@@ -24,7 +124,8 @@ function Index() {
       <img src={heroImage} alt="Community players on the Westwood indoor tennis courts" width={1920} height={1088} fetchPriority="high" loading="eager" decoding="async" className="absolute inset-0 size-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/85 to-primary/65" />
       <div className="page-wrap relative flex min-h-[360px] items-center py-9 sm:min-h-[490px] sm:py-16">
-        <div className="max-w-3xl">
+        <CelebrationFireworks />
+        <div className="relative max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-widest text-[#F4D88C]">It's official · December 15, 2026</p>
           <h1 className="mt-3 font-serif text-4xl leading-[1.08] sm:text-6xl lg:text-7xl">We saved indoor tennis in Nanaimo!</h1>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-primary-foreground/90 sm:text-lg">The Nanaimo Area Indoor Tennis Society (NAITS) has confirmed City approval of its operating agreement for the Westwood Lake tennis dome. Reopening preparations are underway.</p>
