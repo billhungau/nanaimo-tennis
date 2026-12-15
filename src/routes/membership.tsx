@@ -32,7 +32,7 @@ const earlyBirdFaq = [
   { question: "Why does an Individual adult membership include a junior?", answer: "NAITS has retained the historical Westwood approach of including one junior with an adult membership to encourage youth participation. The Early Bird offer does not list a separate adult-only price." },
   { question: "How do I submit my application and payment?", answer: "Complete both the Membership Application and Waiver. You can email completed files and send an e-transfer to pmt.NAITS@outlook.com, scan and email printed forms with an e-transfer, or mail printed forms with a cheque or money order. Full instructions and PDF links are in the How to Join section above." },
   { question: "What if my mailed application arrives after the deadline?", answer: "NAITS has said it will honour the Early Bird price if you email pmt.NAITS@outlook.com when you mail the forms, even if they arrive just after the offer ends." },
-  { question: "What happens if NAITS cannot reach an agreement with the City?", answer: "NAITS promises a full refund of Early Bird membership fees if it cannot conclude a satisfactory operating contract with the City by December 31, 2026. Other cancellation terms have not been specified." },
+  { question: "What are the Early Bird refund terms?", answer: "The original Early Bird offer promised a full refund if NAITS could not conclude a satisfactory operating contract by December 31, 2026. NAITS reported City approval of the contract on December 15. Other cancellation terms have not been specified." },
 ];
 
 const preliminaryFaq = [
@@ -42,7 +42,7 @@ const preliminaryFaq = [
   { question: "Can a regular group reserve the same time every week?", answer: "The Board has adopted a block-booking policy for established regular groups, with a designated coordinator and player roster. Up to three courts may be reserved for a block, subject to limitations and cancellation rules. Spare players may be members or public users, with non-members charged the non-member rate for their share. Contact NAITS before assuming a block reservation is confirmed." },
   { question: "Will lessons and coaching be available?", answer: "NAITS has approved a proposed independent-contractor coaching model, including an approved-coach list and provision for individual and group lessons. The details of coaching accounts, monthly dues, rental rates and coach participation are still being finalized. Lessons are not yet open for booking." },
   { question: "Will the courts and bubble be maintained or improved?", answer: "The NAITS budget team has included a proposed maintenance allowance. The intention is to improve conditions gradually, subject to board approval, available funds and the length and terms of the City's agreement. No specific upgrade schedule is confirmed." },
-  { question: "Is January 1, 2027 the confirmed opening date?", answer: "No. January 1 is the anticipated operating transition date. The facility can reopen only once an operating agreement is approved and the site is ready for use." },
+  { question: "Is January 1, 2027 the confirmed opening date?", answer: "No. January 1 is the anticipated operating transition date. NAITS has reported approval of the operating agreement. The reopening date still depends on operational readiness and has not been confirmed." },
 ];
 
 function MembershipPage() {
@@ -61,7 +61,7 @@ function MembershipPage() {
     <section id="rates" className="scroll-mt-24 bg-background py-6 sm:py-12">
       <div className="page-wrap max-w-5xl">
         <h2 className="font-serif text-2xl leading-tight sm:text-4xl">Early Bird membership rates</h2>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">NAITS is preparing to take over the four-court Westwood Lake air dome while the operating agreement with the City is being negotiated.</p>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">NAITS has confirmed City approval of its operating agreement and is preparing to reopen the four-court Westwood Lake air dome.</p>
         <p className="mt-4 text-sm font-semibold leading-6">All prices are total membership fees, not monthly payments. Tax included.</p>
         <div className="mt-3 overflow-hidden rounded-md border border-border bg-card">
           <table className="w-full table-fixed text-left">
@@ -78,7 +78,7 @@ function MembershipPage() {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-sm leading-6 text-muted-foreground"><strong className="text-foreground">Optional 6 months:</strong> covers January–March and October–December 2027, not April–September. Select six months on your application. No April–September or post-2027 membership options are currently offered while City negotiations continue.</p>
+        <p className="mt-3 text-sm leading-6 text-muted-foreground"><strong className="text-foreground">Optional 6 months:</strong> covers January–March and October–December 2027, not April–September. Select six months on your application. No April–September or post-2027 membership options are currently offered.</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">Assuming a January 1 opening, Early Bird pricing ends by December 31, 2026, and may be withdrawn earlier without notice. Regular membership fees will exclude tax.</p>
       </div>
     </section>
@@ -110,8 +110,8 @@ function MembershipPage() {
     </section>
     <section className="border-y border-border bg-secondary py-8 sm:py-16">
       <div className="page-wrap grid gap-8 lg:grid-cols-2">
-        <div><p className="eyebrow">Current status</p><h2 className="mt-2 font-serif text-3xl">Key booking policies approved; opening still pending.</h2><p className="mt-4 leading-7 text-muted-foreground">The NAITS Board has approved advance-booking windows and a framework for regular block bookings and coaching. Court booking fees remain under negotiation with the City and are not final. The City operating agreement, public court-time allocation, booking-system rollout and opening date have not yet been finalized. The approved policies do not mean courts are currently open for booking.</p></div>
-        <div className="civic-card p-6 sm:p-8"><ShieldCheck className="size-8 text-ring" /><h2 className="mt-4 font-serif text-2xl">Full refund if an agreement cannot be reached</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">NAITS promises to return Early Bird membership fees in full if it cannot conclude a satisfactory operating contract with the City of Nanaimo, in any case no later than December 31, 2026. This guarantee addresses failure to reach the operating agreement; other cancellation terms have not been specified.</p></div>
+        <div><p className="eyebrow">Current status</p><h2 className="mt-2 font-serif text-3xl">Key booking policies approved; opening still pending.</h2><p className="mt-4 leading-7 text-muted-foreground">The NAITS Board has approved advance-booking windows and a framework for regular block bookings and coaching. Court booking fees remain under negotiation with the City and are not final. NAITS has confirmed approval of the City operating agreement. Public court-time allocation, booking-system rollout and the opening date have not yet been finalized. The approved policies do not mean courts are currently open for booking.</p></div>
+        <div className="civic-card p-6 sm:p-8"><ShieldCheck className="size-8 text-ring" /><h2 className="mt-4 font-serif text-2xl">Early Bird refund terms</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">The original Early Bird offer included a full refund if NAITS could not conclude a satisfactory operating contract by December 31, 2026. NAITS reported City approval on December 15. Other cancellation terms have not been specified.</p></div>
       </div>
     </section>
     <section id="application" className="py-8 sm:py-16">
@@ -137,13 +137,13 @@ function MembershipPage() {
       <div className="page-wrap max-w-5xl">
         <p className="eyebrow">Questions from prospective members</p>
         <h2 className="mt-2 font-serif text-3xl sm:text-4xl">Membership FAQs</h2>
-        <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">These answers draw on the November membership and booking updates. Approved policy does not mean operations have begun; remaining details may change as the City agreement and NAITS procedures are finalized.</p>
+        <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">These answers draw on the November membership and booking updates. Approved policy does not mean operations have begun; remaining operational details may change as NAITS procedures are finalized.</p>
         <h3 className="mt-8 font-serif text-2xl">Early Bird offer and applications</h3>
         <div className="mt-3 divide-y divide-border border-y border-border bg-card">
           {earlyBirdFaq.map((item) => <details key={item.question} className="group px-4 py-4 sm:px-6"><summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold leading-6 [&::-webkit-details-marker]:hidden">{item.question}<span aria-hidden="true" className="text-xl leading-6 text-ring group-open:rotate-45">+</span></summary><p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">{item.answer}</p></details>)}
         </div>
         <h3 className="mt-9 font-serif text-2xl">Court bookings, coaching and benefits</h3>
-        <p className="mt-2 max-w-3xl text-sm leading-7 text-muted-foreground">The booking windows reflect Board-approved policies. Court booking fees remain under negotiation with the City and are not final. Other membership benefits, the coaching rollout and facility readiness remain subject to further decisions and the City operating agreement.</p>
+        <p className="mt-2 max-w-3xl text-sm leading-7 text-muted-foreground">The booking windows reflect Board-approved policies. Court booking fees remain under negotiation with the City and are not final. Other membership benefits, the coaching rollout and facility readiness remain subject to further operational decisions.</p>
         <div className="mt-3 divide-y divide-border border-y border-border bg-card">
           {preliminaryFaq.map((item) => <details key={item.question} className="group px-4 py-4 sm:px-6"><summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold leading-6 [&::-webkit-details-marker]:hidden">{item.question}<span aria-hidden="true" className="text-xl leading-6 text-ring group-open:rotate-45">+</span></summary><p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">{item.answer}</p></details>)}
         </div>
