@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 const nav = [
-  ["Home", "/"], ["Current Status", "/the-issue"], ["Get Involved", "/get-involved"], ["About FITIN", "/about"],
+  ["Home", "/"], ["Membership", "/membership"], ["Reopening", "/the-issue"], ["Get Involved", "/get-involved"],
 ] as const;
 const resources = [
-  ["Timeline", "/timeline"], ["Evidence", "/evidence"], ["Sources", "/sources"], ["2026 Election Archive", "/candidates"],
+  ["Campaign Timeline", "/timeline"], ["Media & Sources", "/sources"], ["Historical Evidence", "/evidence"], ["About FITIN", "/about"], ["2026 Election Archive", "/candidates"],
 ] as const;
 
 export function SiteHeader() {
@@ -69,7 +69,7 @@ export function SiteFooter() {
       <nav aria-label="Get connected footer links" className="grid content-start gap-3 text-sm">
         <p className="font-semibold text-primary-foreground">Get Connected</p>
         <Link to="/membership">NAITS Membership</Link>
-        <Link to="/the-issue">Current Status</Link>
+        <Link to="/the-issue">Reopening</Link>
         <Link to="/get-involved">Get Involved</Link>
         <Link to="/join">Community Updates</Link>
         <Link to="/contact">Contact</Link>
