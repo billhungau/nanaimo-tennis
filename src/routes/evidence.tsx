@@ -68,13 +68,14 @@ function EvidencePage() {
       <div className="page-wrap">
         <div className="civic-card p-5 sm:p-7">
           <p className="eyebrow">City correspondence · October 16, 2026</p>
-          <h2 className="mt-3 max-w-3xl font-serif text-3xl sm:text-4xl">The City is working with NAITS on the operating agreement.</h2>
+          <h2 className="mt-3 max-w-3xl font-serif text-3xl sm:text-4xl">The City invited NAITS to develop the operating agreement.</h2>
           <p className="mt-4 max-w-3xl text-base leading-7 text-muted-foreground">Formal correspondence from the City to the Nanaimo Area Indoor Tennis Society states that the City wants to work with NAITS to develop the draft one-year Licence of Use Agreement and operating model for the facility.</p>
           <div className="mt-5"><SourceLink href="/city-of-nanaimo-next-steps-westwood-tennis-bubble-2026-10-16.pdf" label="Read the October 16 City letter" /></div>
         </div>
       </div>
     </section>
 
+    <section className="section-space pb-0"><div className="page-wrap"><div className="civic-card p-5 sm:p-7"><p className="eyebrow">NAITS update · December 15, 2026</p><h2 className="mt-3 font-serif text-3xl sm:text-4xl">Operating contract approved</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">Mark Chase reported to the FITIN community that the City’s real estate director had confirmed approval of the NAITS operating contract. This is a NAITS community update; the approved contract itself is not published here.</p></div></div></section>
     <section id="city-registration-data" className="section-space pb-0">
       <div className="page-wrap">
         <div className="civic-card overflow-hidden">
@@ -163,9 +164,9 @@ function EvidencePage() {
         </div>
         <aside className="civic-card h-fit p-5 sm:p-6">
           <div className="flex items-center gap-3"><AlertCircle className="size-5 shrink-0 text-ring"/><h2 className="font-serif text-2xl">What we still don't know</h2></div>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">These details remain unresolved in the public record reviewed October 20, 2026. They may be established through the operating agreement or later City announcements.</p>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">These details have not been established in the materials available here, including the December 15 NAITS update.</p>
           <div className="mt-4">{unknowns.map((item) => <EmptyFact key={item}>{item}</EmptyFact>)}</div>
-          <p className="mt-5 border-t border-border pt-5 text-xs leading-5 text-muted-foreground">This record should be updated as the City–NAITS agreement, reopening date and public-access arrangements are formally established.</p>
+          <p className="mt-5 border-t border-border pt-5 text-xs leading-5 text-muted-foreground">This record will be updated as reopening and public-access arrangements are confirmed.</p>
         </aside>
       </div>
     </section>
