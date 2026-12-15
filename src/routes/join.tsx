@@ -31,7 +31,7 @@ function JoinPage() {
         <p className="mt-6 max-w-3xl text-base leading-7 text-primary-foreground/85 sm:text-lg">The Friends of Indoor Tennis in Nanaimo (FITIN) Google Group shares news, discussion and community coordination. Joining the group is not a paid NAITS membership.</p>
       </div>
     </section>
-    <section className="border-b border-border bg-[#F7F0D7] py-9"><div className="page-wrap flex flex-col justify-between gap-5 sm:flex-row sm:items-center"><div><p className="eyebrow">New from NAITS</p><h2 className="mt-2 font-serif text-2xl sm:text-3xl">Early Bird Membership · Jan–Mar 2027</h2><p className="mt-2 text-sm text-muted-foreground">View membership rates, the pending operating agreement, refund guarantee and application instructions.</p></div><Button asChild size="lg"><a href="/membership">Explore membership</a></Button></div></section>
+    <section className="border-b border-border bg-[#F7F0D7] py-9"><div className="page-wrap flex flex-col justify-between gap-5 sm:flex-row sm:items-center"><div><p className="eyebrow">New from NAITS</p><h2 className="mt-2 font-serif text-2xl sm:text-3xl">Early Bird Membership · Jan–Mar 2027</h2><p className="mt-2 text-sm text-muted-foreground">View membership rates, volunteer commitments and application instructions.</p></div><Button asChild size="lg"><a href="/membership">Explore membership</a></Button></div></section>
     <section className="section-space">
       <div className="page-wrap grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-12">
         <div>
