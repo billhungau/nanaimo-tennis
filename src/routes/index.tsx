@@ -1,13 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import { ArrowRight, ArrowUpRight, CheckCircle2, Clock3 } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { regularRates, useEarlyBirdOpen } from "@/lib/naits-membership";
 import heroImage from "@/assets/indoor-tennis-community.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
-    { title: "NAITS Early Bird Membership & Westwood Indoor Tennis | Nanaimo" },
-    { name: "description", content: "Current public record on the Westwood Lake tennis bubble with the NAITS operating agreement approved as reported by NAITS, Early Bird membership and reopening preparations." },
+    { title: "NAITS Membership & Westwood Indoor Tennis | Nanaimo" },
+    { name: "description", content: "Membership, winter court fees and planned reopening dates for Westwood Lake indoor tennis, as reported by NAITS." },
     { property: "og:title", content: "NAITS operating agreement approved | Westwood indoor tennis" },
     { property: "og:description", content: "Track the current status, evidence, sources and next steps for year-round indoor tennis in Nanaimo." },
     { property: "og:type", content: "website" },
@@ -118,7 +119,8 @@ function CelebrationFireworks() {
 }
 
 function Index() {
-  const rates = [["Junior","$120"],["Individual adult","$270"],["Couple","$335"],["Family","$400"],["Out of town","$180"]];
+  const earlyBirdOpen = useEarlyBirdOpen();
+  const rates = [["Individual","$270","$540"],["Couple","$335","$670"],["Family","$400","$800"],["Junior","$120","$240"]];
   return <>
     <section className="relative overflow-hidden bg-primary text-primary-foreground">
       <img src={heroImage} alt="Community players on the Westwood indoor tennis courts" width={1920} height={1088} fetchPriority="high" loading="eager" decoding="async" className="absolute inset-0 size-full object-cover" />
@@ -126,9 +128,9 @@ function Index() {
       <div className="page-wrap relative flex min-h-[360px] items-center py-9 sm:min-h-[490px] sm:py-16">
         <CelebrationFireworks />
         <div className="relative max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#F4D88C]">It's official · December 15, 2026</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-[#F4D88C]">A new chapter for Nanaimo tennis</p>
           <h1 className="mt-3 font-serif text-4xl leading-[1.08] sm:text-6xl lg:text-7xl">We saved indoor tennis in Nanaimo!</h1>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-primary-foreground/90 sm:text-lg">The Nanaimo Area Indoor Tennis Society (NAITS) has confirmed City approval of its operating agreement for the Westwood Lake tennis dome. Reopening preparations are underway.</p>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-primary-foreground/90 sm:text-lg">Following City approval of its operating agreement, NAITS is preparing for the December 18 property handover and to take over operations at Westwood Lake on January 1, 2027.</p>
           <p className="mt-3 font-semibold text-[#F4D88C]">Thank you to everyone who made this possible.</p>
           <div className="mt-6 flex flex-wrap gap-2">
             <Button asChild size="lg" className="bg-background text-foreground hover:bg-background/90"><Link to="/membership">Become a member<ArrowRight /></Link></Button>
@@ -137,16 +139,46 @@ function Index() {
         </div>
       </div>
       <div className="relative border-t border-border bg-card text-foreground">
-        <div className="page-wrap grid grid-cols-2 divide-x divide-border">
-          <div className="flex items-start gap-2 py-4 pr-3 sm:gap-3"><CheckCircle2 className="mt-0.5 size-5 shrink-0 text-ring"/><div><p className="text-sm font-semibold">Agreement approved</p><p className="text-xs leading-5 text-muted-foreground">NAITS · December 15</p></div></div>
-          <div className="flex items-start gap-2 py-4 pl-3 sm:gap-3"><Clock3 className="mt-0.5 size-5 shrink-0 text-muted-foreground"/><div><p className="text-sm font-semibold">Reopening preparations</p><p className="text-xs leading-5 text-muted-foreground">Date to be confirmed · <Link to="/the-issue" className="underline underline-offset-2">Details</Link></p></div></div>
+        <div className="page-wrap grid grid-cols-2 gap-x-4 gap-y-3 py-4 sm:grid-cols-3 lg:grid-cols-5">
+          {[["Dec 18","Property handover"],["Dec 27","Early Bird deadline"],["Dec 28","CourtReserve launch"],["Dec 30","Public booking opens"],["Jan 2","First bookable day"]].map(([date,label]) => <div key={date}><p className="text-sm font-bold text-primary">{date}</p><p className="text-xs leading-5 text-muted-foreground">{label}</p></div>)}
+        </div>
+        <div className="page-wrap pb-3 text-xs text-muted-foreground">Schedule announced by NAITS December 17; booking dates are planned.</div>
+      </div>
+    </section>
+    <section className="border-b border-border bg-[#F7F0D7] py-7 sm:py-10">
+      <div className="page-wrap grid gap-5 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-12">
+        <div>
+          <p className="eyebrow">{earlyBirdOpen ? "Early Bird · Ends December 27" : "2027 membership"}</p>
+          <h2 className="mt-2 font-serif text-3xl sm:text-4xl">{earlyBirdOpen ? "Last chance for Early Bird membership." : "Be part of the next chapter."}</h2>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">{earlyBirdOpen ? "Join at discounted transition rates before regular 2027 membership pricing takes effect. New registrations move to CourtReserve from December 28; do not send membership e-transfers after December 27." : "Regular membership dues are spread evenly over the year. New registrations are through CourtReserve; do not send membership payments by e-transfer."}</p>
+          <Button asChild className="mt-4"><Link to="/membership">Membership details<ArrowRight /></Link></Button>
+        </div>
+        <div>
+          <div className="overflow-hidden rounded-md border border-border bg-card">
+            <table className="w-full text-sm">
+              <thead className="border-b border-border bg-secondary"><tr><th scope="col" className="px-3 py-2 text-left">Membership</th><th scope="col" className="px-3 py-2 text-right">{earlyBirdOpen ? "Through June" : "Per month"}</th><th scope="col" className="px-3 py-2 text-right">{earlyBirdOpen ? "Full year" : "Initial deposit"}</th></tr></thead>
+              <tbody className="divide-y divide-border">{(earlyBirdOpen ? rates : regularRates.map(r => [r.name,r.monthly,r.deposit])).map(([name,price,extended]) => <tr key={name}><th scope="row" className="px-3 py-2 text-left font-medium">{name}</th><td className="px-3 py-2 text-right font-semibold tabular-nums">{price}</td><td className="px-3 py-2 text-right font-semibold tabular-nums">{extended}</td></tr>)}</tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-xs text-muted-foreground">{earlyBirdOpen ? "Early Bird totals, not monthly fees. Tax included." : "Deposit equals the first three months of dues."}</p>
+          {earlyBirdOpen && <p className="mt-2 text-sm font-semibold text-primary">Save $252 in listed dues with a full-year individual Early Bird membership.</p>}
         </div>
       </div>
     </section>
-    <section className="border-b border-border bg-[#F7F0D7] py-7 sm:py-12">
-      <div className="page-wrap grid gap-5 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-12">
-        <div><p className="eyebrow">Early Bird membership · Jan–Mar 2027</p><h2 className="mt-2 font-serif text-3xl sm:text-4xl">Be part of the next chapter.</h2><p className="mt-3 text-sm leading-6 text-muted-foreground">Join NAITS as we prepare to welcome players back to Westwood Lake.</p><Button asChild className="mt-4"><Link to="/membership">Membership details and application<ArrowRight /></Link></Button></div>
-        <div><div className="overflow-hidden rounded-md border border-border bg-card"><table className="w-full text-sm"><thead className="border-b border-border bg-secondary"><tr><th scope="col" className="px-4 py-2 text-left">Membership</th><th scope="col" className="px-4 py-2 text-right">3 months</th></tr></thead><tbody className="divide-y divide-border">{rates.map(([name,price])=><tr key={name}><th scope="row" className="px-4 py-2 text-left font-medium">{name}</th><td className="px-4 py-2 text-right font-semibold tabular-nums">{price}</td></tr>)}</tbody></table></div><p className="mt-2 text-xs text-muted-foreground">Three-month totals, not monthly fees. Tax included.</p></div>
+    <section className="border-b border-border bg-background py-7 sm:py-10">
+      <div className="page-wrap grid items-center gap-5 lg:grid-cols-[.9fr_1.1fr] lg:gap-12">
+        <div>
+          <h2 className="font-serif text-3xl sm:text-4xl">Play indoor tennis at Westwood Lake.</h2>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">Everyone is welcome. No membership required for public bookings. CourtReserve is the new online booking system.</p>
+          <Button asChild variant="outline" className="mt-4"><Link to="/membership" hash="court-booking">Court booking details<ArrowRight /></Link></Button>
+        </div>
+        <div>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="rounded-md border border-border bg-secondary p-4"><p className="text-sm font-semibold">NAITS members</p><p className="mt-2 font-serif text-3xl font-bold text-primary">$18<span className="text-base font-normal"> / hour</span></p></div>
+            <div className="rounded-md border border-border bg-card p-4"><p className="text-sm font-semibold">General public</p><p className="mt-2 font-serif text-3xl font-bold text-primary">$35<span className="text-base font-normal"> / hour</span></p></div>
+          </div>
+          <p className="mt-2 text-xs text-muted-foreground">Winter rates per court. Summer and outdoor rates to be announced.</p>
+        </div>
       </div>
     </section>
     <section id="fundraiser" className="border-b border-border bg-background py-7 sm:py-9">
