@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 export const Route = createFileRoute("/get-involved")({
   head: () => ({ meta: [
     { title: "Get Involved | Nanaimo Tennis" },
-    { name: "description", content: "Explore NAITS Early Bird membership, join Nanaimo indoor-tennis community updates, offer your help and share your experience." },
+    { name: "description", content: "Explore NAITS 2027 membership, join Nanaimo indoor-tennis community updates, offer your help and share your experience." },
     { property: "og:title", content: "Help build the next chapter of indoor tennis" },
     { property: "og:description", content: "Explore NAITS membership, community updates, ways to help and the historical indoor-tennis campaign archive." },
     { property: "og:type", content: "website" },
@@ -74,7 +74,7 @@ function GetInvolvedPage() {
         <p className="eyebrow">Ways to participate</p>
         <h2 className="mt-2 font-serif text-3xl sm:text-4xl">Choose how you would like to help.</h2>
         <div className="mt-7 grid gap-4 md:grid-cols-3">
-          <article className="civic-card flex flex-col p-6"><HeartHandshake className="size-7 text-ring" /><h3 className="mt-4 font-serif text-2xl">Become a founding member</h3><p className="mt-3 flex-1 text-sm leading-7 text-muted-foreground">Explore NAITS Early Bird memberships for January–March 2027, including rates, the optional October–December extension, refund terms and application instructions. Some membership benefits and operational arrangements remain to be finalized.</p><Button asChild className="mt-5 w-fit"><Link to="/membership">Explore membership<ArrowRight /></Link></Button></article>
+          <article className="civic-card flex flex-col p-6"><HeartHandshake className="size-7 text-ring" /><h3 className="mt-4 font-serif text-2xl">Become a member</h3><p className="mt-3 flex-1 text-sm leading-7 text-muted-foreground">Explore Early Bird pricing through December 27, regular 2027 dues, winter court rates and the transition to CourtReserve.</p><Button asChild className="mt-5 w-fit"><Link to="/membership">Explore membership<ArrowRight /></Link></Button></article>
           <article className="civic-card flex flex-col p-6"><Users className="size-7 text-ring" /><h3 className="mt-4 font-serif text-2xl">Stay connected</h3><p className="mt-3 flex-1 text-sm leading-7 text-muted-foreground">Follow the Friends of Indoor Tennis in Nanaimo Google Group for shared announcements and community discussion. This is separate from a paid NAITS membership.</p><Button asChild variant="outline" className="mt-5 w-fit"><a href="https://groups.google.com/g/fitin2" target="_blank" rel="noreferrer">Community updates<ArrowUpRight /></a></Button></article>
           <article className="civic-card flex flex-col p-6"><Mail className="size-7 text-ring" /><h3 className="mt-4 font-serif text-2xl">Offer support or ask questions</h3><p className="mt-3 flex-1 text-sm leading-7 text-muted-foreground">Interested in helping during the transition? Reach out to NAITS to ask what support may be useful. Volunteer roles and facility arrangements have not yet been confirmed here.</p><Button asChild variant="outline" className="mt-5 w-fit"><a href="mailto:mark.chase.66@gmail.com?subject=NAITS%20Community%20Support">Contact NAITS<ArrowUpRight /></a></Button></article>
         </div>
