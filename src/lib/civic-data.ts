@@ -237,8 +237,8 @@ export const sources = [
 
 export const unknowns = [
   "Detailed terms of the approved City–NAITS operating agreement (full contract not published here)",
-  "Exact reopening date for the indoor courts",
-  "Public-booking allocation, fees and booking process",
+  "Confirmation of the planned January 2 first bookable day",
+  "Public court-time allocation and summer and outdoor rates",
   "How LEAP and broader community-access provisions will be implemented in practice",
   "Longer-term arrangements after the initial operating term",
 ];
@@ -260,6 +260,11 @@ export const timeline = [
   { date: "Nov 8", year: "2026", title: "NAITS community town hall held", text: "NAITS held a community town hall at Oliver Woods Community Centre, providing updates on booking policy, finances, staffing and negotiations, and inviting questions and suggestions. The event was subsequently summarized in Mark Chase's November 11 FITIN community recap.", status: "Community update" },
   { date: "Nov 11", year: "2026", title: "Board-approved booking rates and coaching model reported", text: "Mark Chase reports that the NAITS Board approved a $18/hour member court rental rate and a $38/hour public rate, member booking seven days plus one hour ahead and public booking up to 72 hours ahead, along with block-booking rules and a contractor-based coaching model. The agreement with the City, final booking implementation and reopening date remain outstanding.", status: "Board update" },
   { date: "Dec 15", year: "2026", title: "NAITS reports City approval of operating contract", text: "In a FITIN community update, Mark Chase reported receiving confirmation from the City’s real estate director that the NAITS operating contract had been approved. Preparations for reopening are underway.", status: "NAITS update" },
+  { date: "Dec 17", year: "2026", title: "NAITS announces membership and winter court rates", text: "Mark Chase announced the December 27 Early Bird deadline, new regular dues, winter rates of $18/hour for members and $35/hour for the public, and a planned CourtReserve launch.", status: "NAITS update" },
   { date: "Dec 18", year: "2026", title: "City scheduled to take ownership", text: "The City is scheduled to take ownership of the property. Public access can resume once the facility is ready for operation.", status: "Expected", source: sources[17] },
-  { date: "Next", year: "", title: "Reopening preparations", text: "Following the operating contract approval reported by NAITS, preparations for reopening are underway. January 1, 2027 is an anticipated operational transition date, not a confirmed reopening date. Detailed public-booking arrangements remain unconfirmed.", status: "Future", source: sources[17] },
+  { date: "Dec 27", year: "2026", title: "Early Bird membership deadline", text: "Last day for Early Bird registrations by the existing process. No membership e-transfers after this date.", status: "Announced" },
+  { date: "Dec 28", year: "2026", title: "CourtReserve launch", text: "NAITS aims to launch member reservations and new membership registration.", status: "Planned" },
+  { date: "Dec 30", year: "2026", title: "Public reservations open", text: "Public booking is planned to start with a 72-hour advance window.", status: "Planned" },
+  { date: "Jan 1", year: "2027", title: "NAITS takes over operations", text: "NAITS reports this as the scheduled start of its operating term.", status: "Scheduled" },
+  { date: "Jan 2", year: "2027", title: "First bookable tennis day", text: "The first bookable day announced in the December 17 update.", status: "Planned" },
 ];
