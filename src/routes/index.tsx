@@ -125,15 +125,15 @@ function Index() {
     <section className="relative overflow-hidden bg-primary text-primary-foreground">
       <img src={heroImage} alt="Community players on the Westwood indoor tennis courts" width={1920} height={1088} fetchPriority="high" loading="eager" decoding="async" className="absolute inset-0 size-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/85 to-primary/65" />
-      <div className="page-wrap relative flex min-h-[360px] items-center py-9 sm:min-h-[490px] sm:py-16">
+      <div className="page-wrap relative flex items-center py-6 sm:min-h-[420px] sm:py-12">
         <CelebrationFireworks />
         <div className="relative max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-widest text-[#F4D88C]">A new chapter for Nanaimo tennis</p>
-          <h1 className="mt-3 font-serif text-4xl leading-[1.08] sm:text-6xl lg:text-7xl">We saved indoor tennis in Nanaimo!</h1>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-primary-foreground/90 sm:text-lg">Following City approval of its operating agreement, NAITS is preparing for the December 18 property handover and to take over operations at Westwood Lake on January 1, 2027.</p>
-          <p className="mt-3 font-semibold text-[#F4D88C]">Thank you to everyone who made this possible.</p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            <Button asChild size="lg" className="bg-background text-foreground hover:bg-background/90"><Link to="/membership">Become a member<ArrowRight /></Link></Button>
+          <h1 className="mt-2 font-serif text-[2rem] leading-[1.12] sm:text-6xl lg:text-7xl">We saved indoor tennis in Nanaimo!</h1>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-primary-foreground/90 sm:text-lg sm:leading-7">NAITS is preparing to take over operations at Westwood Lake on January 1, 2027. CourtReserve registration is now open.</p>
+          <p className="mt-2 text-sm font-semibold text-[#F4D88C] sm:text-base">Thank you to everyone who made this possible.</p>
+          <div className="mt-4 flex flex-wrap gap-2 sm:mt-6">
+            <Button asChild size="lg" className="bg-background text-foreground hover:bg-background/90"><a href={COURTRESERVE_URL} target="_blank" rel="noopener noreferrer">Register on CourtReserve<ArrowUpRight /></a></Button>
             <Button asChild size="lg" variant="outline" className="border-primary-foreground/50 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"><Link to="/timeline">Our journey<ArrowRight /></Link></Button>
           </div>
         </div>
