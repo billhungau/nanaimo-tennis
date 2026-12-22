@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { regularRates, useEarlyBirdOpen } from "@/lib/naits-membership";
+import { COURTRESERVE_URL, regularRates, useEarlyBirdOpen } from "@/lib/naits-membership";
 import heroImage from "@/assets/indoor-tennis-community.jpg";
 
 export const Route = createFileRoute("/")({
@@ -140,9 +140,27 @@ function Index() {
       </div>
       <div className="relative border-t border-border bg-card text-foreground">
         <div className="page-wrap grid grid-cols-2 gap-x-4 gap-y-3 py-4 sm:grid-cols-3 lg:grid-cols-5">
-          {[["Dec 18","Property handover"],["Dec 27","Early Bird deadline"],["Dec 28","CourtReserve launch"],["Dec 30","Public booking opens"],["Jan 2","First bookable day"]].map(([date,label]) => <div key={date}><p className="text-sm font-bold text-primary">{date}</p><p className="text-xs leading-5 text-muted-foreground">{label}</p></div>)}
+          {[["Dec 22","Registration open"],["Dec 27","Early Bird deadline"],["Dec 28","Member bookings"],["Dec 30","Public bookings"],["Jan 2","First bookable day"]].map(([date,label]) => <div key={date}><p className="text-sm font-bold text-primary">{date}</p><p className="text-xs leading-5 text-muted-foreground">{label}</p></div>)}
         </div>
-        <div className="page-wrap pb-3 text-xs text-muted-foreground">Schedule announced by NAITS December 17; booking dates are planned.</div>
+        <div className="page-wrap pb-3 text-xs text-muted-foreground">Registration confirmed December 22; court-booking dates remain planned.</div>
+      </div>
+    </section>
+    <section className="border-b border-border bg-secondary py-6 sm:py-8">
+      <div className="page-wrap grid gap-4 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-12">
+        <div>
+          <p className="eyebrow">NAITS update · December 22</p>
+          <h2 className="mt-2 font-serif text-2xl sm:text-3xl">CourtReserve registration is open!</h2>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">Register now to get ready for indoor tennis at Westwood Lake. All players need an account, including block-booking participants.</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Button asChild><a href={COURTRESERVE_URL} target="_blank" rel="noopener noreferrer">Register on CourtReserve<ArrowUpRight /></a></Button>
+            <Button asChild variant="outline"><Link to="/membership" hash="application">Registration instructions<ArrowRight /></Link></Button>
+          </div>
+        </div>
+        <div className="divide-y divide-border rounded-md border border-border bg-card px-4 text-sm leading-6">
+          {earlyBirdOpen && <div className="py-3"><strong>Already paid for Early Bird?</strong> Select Pay-As-You-Go. NAITS will update your plan and apply your payment.</div>}
+          <div className="py-3"><strong>New members:</strong> {earlyBirdOpen ? "Choose your Early Bird plan and pay through CourtReserve." : "Choose a membership plan through CourtReserve."}</div>
+          <div className="py-3"><strong>Pay-As-You-Go players:</strong> Select Pay-As-You-Go and notify Mark Chase.</div>
+        </div>
       </div>
     </section>
     <section className="border-b border-border bg-[#F7F0D7] py-7 sm:py-10">
@@ -150,7 +168,7 @@ function Index() {
         <div>
           <p className="eyebrow">{earlyBirdOpen ? "Early Bird · Ends December 27" : "2027 membership"}</p>
           <h2 className="mt-2 font-serif text-3xl sm:text-4xl">{earlyBirdOpen ? "Last chance for Early Bird membership." : "Be part of the next chapter."}</h2>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">{earlyBirdOpen ? "Join at discounted transition rates before regular 2027 membership pricing takes effect. New registrations move to CourtReserve from December 28; do not send membership e-transfers after December 27." : "Regular membership dues are spread evenly over the year. New registrations are through CourtReserve; do not send membership payments by e-transfer."}</p>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">{earlyBirdOpen ? "Join at discounted transition rates before regular 2027 membership pricing takes effect. New registrations are already open through CourtReserve. Early Bird pricing ends December 27." : "Regular membership dues are spread evenly over the year. New registrations are through CourtReserve; do not send membership payments by e-transfer."}</p>
           <Button asChild className="mt-4"><Link to="/membership">Membership details<ArrowRight /></Link></Button>
         </div>
         <div>
@@ -169,8 +187,8 @@ function Index() {
       <div className="page-wrap grid items-center gap-5 lg:grid-cols-[.9fr_1.1fr] lg:gap-12">
         <div>
           <h2 className="font-serif text-3xl sm:text-4xl">Play indoor tennis at Westwood Lake.</h2>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">Everyone is welcome. No membership required for public bookings. CourtReserve is the new online booking system.</p>
-          <Button asChild variant="outline" className="mt-4"><Link to="/membership" hash="court-booking">Court booking details<ArrowRight /></Link></Button>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">Everyone is welcome. Paid membership is not required for public bookings, but all players must register with CourtReserve.</p>
+          <div className="mt-4 flex flex-wrap gap-2"><Button asChild><a href={COURTRESERVE_URL} target="_blank" rel="noopener noreferrer">Book Indoor Courts<ArrowUpRight /></a></Button><Button asChild variant="outline"><Link to="/membership" hash="court-booking">Booking details<ArrowRight /></Link></Button></div>
         </div>
         <div>
           <div className="grid grid-cols-2 gap-3">

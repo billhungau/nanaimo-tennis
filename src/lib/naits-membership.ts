@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from "react";
 
+export const COURTRESERVE_URL = "https://courtreserve.com/players/courts/nanaimo-area-indoor-tennis-society-naits";
+
 // The Early Bird signup window ends at midnight in Nanaimo, after December 27.
 export const EARLY_BIRD_END = Date.parse("2026-12-28T00:00:00-08:00");
 const getSnapshot = () => Date.now() < EARLY_BIRD_END;

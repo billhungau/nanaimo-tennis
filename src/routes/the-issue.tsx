@@ -28,10 +28,11 @@ function IssuePage() {
     "The former club’s scheduled closure date was November 1, 2026.",
     "The City is scheduled to take possession December 18; NAITS is scheduled to take over operations January 1.",
     "NAITS announced winter rates and a planned CourtReserve rollout December 17.",
+    "CourtReserve registration opened December 22 for members and non-members."
   ];
 
   const openQuestions = [
-    "Will the planned CourtReserve launch and first bookable day proceed as scheduled?",
+    "Will the planned member and public booking openings and first bookable day proceed as scheduled?",
     "How much court time will be allocated to public booking?",
     "What will summer indoor and outdoor court rates be?",
     "What arrangement will follow the initial operating term?",
@@ -90,7 +91,7 @@ function IssuePage() {
         </div>
         <div className="space-y-5 text-base leading-8 text-primary-foreground/82">
           <p>NAITS has reported City approval of the operating contract. The original Council direction called for a cost-neutral operating model. Under Council's direction, the non-profit operator will be responsible for ongoing operating, maintenance, capital costs and liability associated with the facility.</p>
-          <p>Council has also directed that a portion of court time be made available for public booking. NAITS has established winter court rental fees of $18/hour for members and $35/hour for the public. CourtReserve is targeted to launch December 28 for members and December 30 for public bookings, with the first bookable day January 2. Public bookings are available up to 72 hours in advance.</p>
+          <p>Council has also directed that a portion of court time be made available for public booking. NAITS has established winter court rental fees of $18/hour for members and $35/hour for the public. CourtReserve registration is open now; bookings are targeted to open December 28 for members and December 30 for public users, with the first bookable day January 2. Public bookings are available up to 72 hours in advance.</p>
         </div>
       </div>
     </section>

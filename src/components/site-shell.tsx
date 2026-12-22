@@ -1,7 +1,8 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { COURTRESERVE_URL } from "@/lib/naits-membership";
 
 const nav = [
   ["Home", "/"], ["Membership", "/membership"], ["Reopening", "/the-issue"], ["Get Involved", "/get-involved"],
@@ -43,7 +44,7 @@ export function SiteHeader() {
           </div>
         </details>
       </nav>
-      <div className="hidden xl:block"><Button asChild><Link to="/membership">Join NAITS</Link></Button></div>
+      <div className="hidden shrink-0 xl:block"><Button asChild><a href={COURTRESERVE_URL} target="_blank" rel="noopener noreferrer">Book Indoor Courts<ArrowUpRight /></a></Button></div>
       <Button variant="ghost" size="icon" className="xl:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-site-navigation" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button>
     </div>
     {open && <nav id="mobile-site-navigation" className="border-t border-border bg-background px-5 py-4 xl:hidden" aria-label="Mobile navigation">
@@ -52,7 +53,7 @@ export function SiteHeader() {
         <Link to="/join" onClick={() => setOpen(false)} className="rounded-sm px-3 py-3 text-sm font-medium text-foreground hover:bg-muted">Community Updates</Link>
         <button type="button" aria-expanded={resourcesOpen} onClick={() => setResourcesOpen(!resourcesOpen)} className="flex items-center justify-between rounded-sm px-3 py-3 text-left text-sm font-medium text-foreground hover:bg-muted">Resources & History<ChevronDown className={resourcesOpen ? "size-4 rotate-180" : "size-4"} /></button>
         {resourcesOpen && <div className="ml-3 grid border-l border-border pl-3">{resources.map(([label,to]) => <Link key={to} to={to} onClick={() => setOpen(false)} className="rounded-sm px-3 py-2.5 text-sm text-foreground hover:bg-muted">{label}</Link>)}</div>}
-        <Button asChild className="mt-3 w-full"><Link to="/membership" onClick={() => setOpen(false)}>Join NAITS — Early Bird Membership</Link></Button>
+        <Button asChild className="mt-3 w-full"><a href={COURTRESERVE_URL} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Book Indoor Courts<ArrowUpRight /></a></Button>
       </div>
     </nav>}
   </header>;
@@ -69,6 +70,7 @@ export function SiteFooter() {
       <nav aria-label="Get connected footer links" className="grid content-start gap-3 text-sm">
         <p className="font-semibold text-primary-foreground">Get Connected</p>
         <Link to="/membership">NAITS Membership</Link>
+        <a href={COURTRESERVE_URL} target="_blank" rel="noopener noreferrer">Book Indoor Courts</a>
         <Link to="/the-issue">Reopening</Link>
         <Link to="/get-involved">Get Involved</Link>
         <Link to="/join">Community Updates</Link>
